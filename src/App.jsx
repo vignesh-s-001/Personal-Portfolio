@@ -15,6 +15,30 @@ import Tilt from 'react-parallax-tilt'
 
 gsap.registerPlugin(Draggable)
 
+/** Scroll-reveal: fades + smoothly slides in each .reveal element from bottom */
+function useScrollReveal() {
+  useEffect(() => {
+    const reveals = document.querySelectorAll('.reveal')
+    if (!reveals.length) return
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible')
+            io.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    )
+
+    reveals.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+}
+
+
 const NAV_ITEMS = [
   { id: 'hero', icon: '🏠', label: 'Home' },
   { id: 'about', icon: '👤', label: 'About' },
@@ -255,6 +279,7 @@ function App() {
   const bubbleRefs = useRef({})
   const innerRefs = useRef({})
   const activeBolts = useRef([])
+  useScrollReveal()
 
   const [activeNav, setActiveNav] = useState('hero')
   const [projectFilter, setProjectFilter] = useState('All')
@@ -521,7 +546,7 @@ function App() {
     }
     gsap.timeline()
       .to(avatarRef.current, { scale: 1.07, filter: `drop-shadow(0 0 45px ${bubble.color})`, duration: 0.08 })
-      .to(avatarRef.current, { scale: 1.00, filter: 'drop-shadow(0 0 15px rgba(170,59,255,0.6))', duration: 0.22, ease: 'power2.out' })
+      .to(avatarRef.current, { scale: 1.00, filter: 'drop-shadow(0 0 18px rgba(6,182,212,0.65))', duration: 0.22, ease: 'power2.out' })
   }
 
   const filteredProjects = projectFilter === 'All'
@@ -610,7 +635,7 @@ function App() {
 
         {/* ── ABOUT ── */}
         <section id="about" className="section section--about">
-          <div className="section-inner">
+          <div className="section-inner reveal">
             <div className="section-header">
               <span className="section-eyebrow">01 / About</span>
               <h2 className="section-title">Who I Am</h2>
@@ -684,7 +709,7 @@ function App() {
 
         {/* ── SKILLS ── */}
         <section id="skills" className="section section--skills">
-          <div className="section-inner">
+          <div className="section-inner reveal">
             <div className="section-header">
               <span className="section-eyebrow">02 / Skills</span>
               <h2 className="section-title">Technical Skills</h2>
@@ -723,7 +748,7 @@ function App() {
 
         {/* ── EXPERIENCE ── */}
         <section id="experience" className="section section--experience">
-          <div className="section-inner">
+          <div className="section-inner reveal">
             <div className="section-header">
               <span className="section-eyebrow">03 / Experience</span>
               <h2 className="section-title">My Journey</h2>
@@ -767,7 +792,7 @@ function App() {
 
         {/* ── PROJECTS ── */}
         <section id="projects" className="section section--projects">
-          <div className="section-inner">
+          <div className="section-inner reveal">
             <div className="section-header">
               <span className="section-eyebrow">04 / Projects</span>
               <h2 className="section-title">What I've Built</h2>
@@ -822,7 +847,7 @@ function App() {
 
         {/* ── CONTACT ── */}
         <section id="contact" className="section section--contact">
-          <div className="section-inner">
+          <div className="section-inner reveal">
             <div className="section-header">
               <span className="section-eyebrow">05 / Contact</span>
               <h2 className="section-title">Let's Connect</h2>
@@ -916,7 +941,7 @@ function App() {
 
         {/* ── RESUME ── */}
         <section id="resume" className="section section--resume">
-          <div className="section-inner">
+          <div className="section-inner reveal">
             <div className="section-header">
               <span className="section-eyebrow">06 / Resume</span>
               <h2 className="section-title">My Resume</h2>
@@ -948,7 +973,7 @@ function App() {
                       <strong>B.E. Computer Science Engineering</strong><span>Jun 2023</span>
                     </div>
                     <p>Anna University · Thirumalai Engineering College, Kanchipuram</p>
-                    <p style={{ color: 'hsla(185,90%,55%,0.9)', fontWeight: 600, marginTop: 6 }}>CGPA: 8.19</p>
+                    <p style={{ color: 'hsla(var(--color-primary), 1)', fontWeight: 600, marginTop: 6 }}>CGPA: 8.19</p>
                   </div>
                 </div>
 

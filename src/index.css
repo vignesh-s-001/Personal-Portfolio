@@ -3,18 +3,19 @@
 :root {
   --font-heading: 'Outfit', sans-serif;
   --font-body: 'Plus Jakarta Sans', sans-serif;
-  
-  --bg-dark: #0a0814;
-  --bg-deep: #05040a;
+
+  /* Deep space midnight slate — ultra sleek & modern */
+  --bg-dark: #090c15;
+  --bg-deep: #04060a;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  
-  /* Color Palette - Vibrant HSL */
-  --color-primary: 260, 95%, 68%;    /* Purple-blue */
-  --color-secondary: 320, 85%, 60%;  /* Magenta-pink */
-  --color-accent: 185, 90%, 55%;     /* Cyan-blue */
-  
-  --shadow-glow: 0 0 40px rgba(var(--color-primary), 0.3);
+
+  /* Modern Tech Palette: Cyan, Electric Indigo, Neon Emerald */
+  --color-primary: 195, 95%, 48%;   /* Electric Cyan #06b6d4 */
+  --color-secondary: 232, 85%, 64%; /* Vivid Indigo #6366f1 */
+  --color-accent: 156, 82%, 45%;    /* Neon Emerald #10b981 */
+
+  --shadow-glow: 0 0 35px hsla(var(--color-primary), 0.35);
 }
 
 * {
@@ -24,7 +25,7 @@
 }
 
 body {
-  background: radial-gradient(circle at 50% 0%, var(--bg-dark), var(--bg-deep));
+  background: radial-gradient(circle at 50% 0%, #0e1526, var(--bg-deep));
   color: var(--text-primary);
   font-family: var(--font-body);
   min-height: 100vh;
@@ -34,7 +35,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-
 /* Ambient Coloring Lights in the background */
 body::before,
 body::after {
@@ -43,21 +43,21 @@ body::after {
   width: 50vw;
   height: 50vw;
   border-radius: 50%;
-  filter: blur(120px);
+  filter: blur(140px);
   z-index: 0;
   pointer-events: none;
-  opacity: 0.15;
+  opacity: 0.16;
 }
 
 body::before {
-  background: hsla(var(--color-primary), 0.5);
+  background: hsla(var(--color-primary), 0.45);
   top: -10%;
   left: -10%;
   animation: floatLight 20s infinite alternate ease-in-out;
 }
 
 body::after {
-  background: hsla(var(--color-secondary), 0.5);
+  background: hsla(var(--color-secondary), 0.4);
   bottom: -10%;
   right: -10%;
   animation: floatLight 25s infinite alternate-reverse ease-in-out;
@@ -78,13 +78,12 @@ body::after {
   z-index: 1;
 }
 
-
 /* Glow utility classes */
 .glow-text {
-  text-shadow: 0 0 10px hsla(var(--color-primary), 0.5), 0 0 20px hsla(var(--color-primary), 0.3);
+  text-shadow: 0 0 20px hsla(var(--color-primary), 0.5), 0 0 45px hsla(var(--color-primary), 0.25);
 }
 
 .glow-box {
-  box-shadow: 0 0 25px hsla(var(--color-primary), 0.25);
+  box-shadow: 0 0 25px hsla(var(--color-primary), 0.2);
   border: 1px solid hsla(var(--color-primary), 0.3);
 }

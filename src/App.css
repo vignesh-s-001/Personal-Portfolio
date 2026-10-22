@@ -1,4 +1,21 @@
 /* ─────────────────────────────────────────────
+   SCROLL REVEAL — Smooth bottom reveal
+───────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* ─────────────────────────────────────────────
    ROOT & SCROLL LAYOUT
 ───────────────────────────────────────────── */
 .site-root {
@@ -47,7 +64,7 @@ body {
   justify-content: center;
   align-items: center;
   border-radius: 50%;
-  background: rgba(22, 21, 37, 0.55);
+  background: rgba(13, 18, 30, 0.65);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -223,7 +240,7 @@ body {
   justify-content: center;
   position: relative;
   /* Solid base so fixed bubbles never show through content */
-  background: #0a0814;
+  background: var(--bg-dark);
 }
 
 .section-inner {
@@ -379,8 +396,8 @@ body {
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  background: #11111b;
-  border: 3px solid #161525;
+  background: #0d1322;
+  border: 3px solid rgba(6, 182, 212, 0.4);
 }
 
 .avatar-img {
@@ -407,7 +424,7 @@ body {
   font-size: 4.5rem;
   font-weight: 1800;
   letter-spacing: -2px;
-  background: linear-gradient(135deg, #50dd6c 0%, #cdd7e4 50%, hsla(var(--color-secondary), 1) 100%);
+  background: linear-gradient(135deg, #ffffff 20%, hsla(var(--color-primary), 1) 70%, hsla(var(--color-secondary), 1) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   line-height: 1;
@@ -547,29 +564,34 @@ body {
 }
 
 
-/* Alternating solid section tints — bubbles will NOT show through */
+/* Seamless dark section styling */
 .section--about {
-  background: #0d0b1f;
+  background: transparent;
 }
 
 .section--skills {
-  background: #0a0814;
+  background: rgba(255, 255, 255, 0.012);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 .section--experience {
-  background: #0d0b1f;
+  background: transparent;
 }
 
 .section--projects {
-  background: #0a0814;
+  background: rgba(255, 255, 255, 0.012);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 .section--contact {
-  background: #0d0b1f;
+  background: transparent;
 }
 
 .section--resume {
-  background: #0a0814;
+  background: rgba(255, 255, 255, 0.012);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 .about-grid {
@@ -605,7 +627,7 @@ body {
 .about-photo-glow {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 50%, rgba(12, 10, 24, 0.5));
+  background: linear-gradient(to bottom, transparent 50%, rgba(9, 12, 21, 0.65));
   pointer-events: none;
 }
 
@@ -854,10 +876,6 @@ body {
 /* ─────────────────────────────────────────────
    EXPERIENCE SECTION
 ───────────────────────────────────────────── */
-.section--experience {
-  background: rgba(12, 10, 24, 0.65);
-}
-
 .timeline {
   display: flex;
   flex-direction: column;
@@ -1127,10 +1145,6 @@ body {
 /* ─────────────────────────────────────────────
    CONTACT SECTION
 ───────────────────────────────────────────── */
-.section--contact {
-  background: rgba(12, 10, 24, 0.65);
-}
-
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
